@@ -10,6 +10,55 @@ or public streaming service is required.
 - A working webcam
 - Laptop and phone connected to the same Wi-Fi network
 
+## How It Works
+
+This application uses WebRTC to stream live webcam footage from a laptop to a browser over a local network.
+
+It consists of three major components:
+
+- **FastAPI:** Handles HTTP requests and WebSocket-based signaling.
+- **OpenCV:** Captures video frames from the laptop's webcam.
+- **aiortc:** Implements the WebRTC peer connection and transmits video frames.
+
+### Architecture
+
+The application uses a signaling server to establish a peer-to-peer WebRTC connection between the browser and the Python backend.
+
+The signaling server helps exchange connection information, but it does not carry the actual video stream.
+
+### Connection Flow
+
+1. **Client Initialization:** The browser establishes a WebSocket connection with the FastAPI backend.
+
+2. **Offer Creation:** The browser creates a WebRTC offer with a receive-only video transceiver and gathers ICE candidates.
+
+3. **Offer Exchange:** The browser sends its SDP offer to the backend through the WebSocket connection.
+
+4. **Camera Initialization:** The backend initializes the laptop webcam using OpenCV and wraps it in a custom `VideoStreamTrack`.
+
+5. **Answer Creation:** The backend sets the remote description, attaches the webcam track, generates an SDP answer, and returns it to the browser.
+
+6. **Connection Establishment:** Both peers use ICE to establish network connectivity, followed by a DTLS handshake to establish secure media transport.
+
+7. **Video Transmission:** OpenCV captures webcam frames, which are converted into PyAV video frames and transmitted through aiortc.
+
+8. **Browser Playback:** The browser receives the remote video track and renders it using an HTML `<video>` element.
+
+### Video Processing Pipeline
+
+The video transmission pipeline looks like this:
+
+`Laptop Webcam → OpenCV → PyAV VideoFrame → aiortc → WebRTC → Browser`
+
+### Network Architecture
+
+- WebSocket is used for signaling.
+- WebRTC handles real-time media transmission.
+- STUN assists with discovering network connectivity candidates.
+- Video is transmitted directly between the laptop and browser when a peer-to-peer connection can be established.
+
+The application is designed for local network usage and does not require a cloud streaming service.
+
 ## Setup (Ubuntu)
 
 ```bash
