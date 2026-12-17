@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Laptop Camera</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="eyebrow">LOCAL NETWORK CAMERA</div>
+      <h1>Laptop Camera</h1>
+      <p class="sub">Live webcam feed from your laptop</p>
+    </header>
+
+    <section class="panel">
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <div id="placeholder" class="placeholder">
+          <div class="camera-icon">◉</div>
+          <p>Your camera stream will appear here</p>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span id="status-dot" class="dot"></span>
+        <span id="status">Not connected</span>
+      </div>
+
+      <div id="pin-area" class="pin-area">
+        <label for="pin">Access PIN <span>(if configured on laptop)</span></label>
+        <input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN">
+      </div>
+
+      <button id="connect" class="primary">Connect to webcam</button>
+      <button id="disconnect" class="secondary" disabled>Disconnect</button>
+      <p class="hint">Keep this page open while viewing. Both devices must be on the same Wi-Fi.</p>
+    </section>
+    <footer>Video is streamed directly over your local network.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
